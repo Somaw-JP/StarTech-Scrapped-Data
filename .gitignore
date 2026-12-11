@@ -1,0 +1,14 @@
+# Local image archive (too large for git; URLs are included in JSON/CSV)
+output/images/
+
+# Monolithic JSON/JSONL files exceed GitHub's 100 MB file limit;
+# full data is provided in chunked JSONs under docs/data/chunks/ and output/products.csv
+output/products.json
+output/products.jsonl
+output/products_latest.csv
+
+__pycache__/
+*.pyc
+.DS_Store
+output/.~lock.*
+
