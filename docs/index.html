@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Tech Product Explorer — 26,581 Products</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1>Star Tech Product Explorer</h1>
+        <p id="statsText" class="subtitle">Loading 26,581 products…</p>
+      </div>
+      <a
+        class="repo-link"
+        href="https://github.com/Somaw-JP/StarTech-Scrapped-Data"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub Repo
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-panel" aria-label="Search and filters">
+      <div class="search-row">
+        <label for="searchInput" class="sr-only">Search products</label>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search by name, brand, product code, category, or specs…"
+          autocomplete="off"
+        />
+        <button id="clearBtn" type="button" class="btn-secondary">Reset</button>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-field">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="brandFilter">Brand</label>
+          <select id="brandFilter">
+            <option value="">All Brands</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="">All Statuses</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="minPrice">Min Price (৳)</label>
+          <input id="minPrice" type="number" min="0" placeholder="0" />
+        </div>
+
+        <div class="filter-field">
+          <label for="maxPrice">Max Price (৳)</label>
+          <input id="maxPrice" type="number" min="0" placeholder="Any" />
+        </div>
+
+        <div class="filter-field">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="default">Default Order</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="resultsCount">Preparing catalog…</span>
+      <div class="pagination" id="topPagination"></div>
+    </div>
+
+    <section id="productGrid" class="product-grid" aria-live="polite"></section>
+
+    <div class="results-bar bottom-bar">
+      <span></span>
+      <div class="pagination" id="bottomPagination"></div>
+    </div>
+  </main>
+
+  <!-- Native modal dialog with declarative light-dismiss + JS fallback -->
+  <dialog id="productDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p id="dialogBreadcrumb" class="dialog-breadcrumb"></p>
+          <h2 id="dialogTitle">Product Details</h2>
+        </div>
+        <button id="closeDialogBtn" type="button" class="btn-close" aria-label="Close dialog">
+          ✕
+        </button>
+      </div>
+      <div id="dialogBody" class="dialog-body">
+        <p class="loading-msg">Loading full product details…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
